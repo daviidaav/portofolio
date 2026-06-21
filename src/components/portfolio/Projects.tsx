@@ -1,9 +1,8 @@
 import { ArrowUpRight, Cpu, Gauge, Thermometer, Activity, RotateCw } from "lucide-react";
-import { SectionHeading } from "./SectionHeading";
+import { SectionWrapper } from "./SectionWrapper";
 import { Reveal } from "./Reveal";
 import { ImageGallery } from "./ImageGallery";
-import p1 from "@/assets/project-1.jpg";
-import p2 from "@/assets/project-2.jpg";
+import { ToolTagList } from "./ToolTag";
 import p3 from "@/assets/project-3.jpg";
 
 const projects = [
@@ -63,87 +62,73 @@ const projects = [
 
 export const Projects = () => {
   return (
-    <section id="projects" className="section-padding relative overflow-hidden">
-      <div className="absolute inset-0 dot-pattern opacity-30" aria-hidden />
-      <div className="container-custom relative">
-        <Reveal>
-          <SectionHeading
-            eyebrow="Projects"
-            title="Things I've built and solved."
-            description="A selection of plant, academic, and personal automation projects, focused on what was actually engineered."
-          />
-        </Reveal>
-
-        <div className="grid md:grid-cols-2 gap-6">
-          {projects.map((p, i) => {
-            const isFeatured = p.featured;
-            return (
-              <Reveal key={p.title} delay={(i % 2) * 100}>
-                <article
-                  className={`group relative h-full bg-surface-elevated border border-border rounded-2xl overflow-hidden card-hover flex flex-col ${
-                    isFeatured ? "md:col-span-2" : ""
-                  }`}
-                >
-                  <div className={`relative overflow-hidden bg-secondary ${isFeatured ? "aspect-[2.4/1]" : "aspect-video"}`}>
-                    <ImageGallery
-                      images={p.images}
-                      title={p.title}
-                      className="w-full h-full"
-                      objectPositions={p.objectPositions}
-                    />
-                    {/* Gradient overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent pointer-events-none" />
-                    {/* Top tags */}
-                    <div className="absolute top-4 left-4 right-4 flex items-start justify-between">
-                      <div className="flex items-center gap-2">
-                        <span className="glass rounded-md px-2.5 py-1 text-[10px] text-mono uppercase tracking-wider text-accent">
-                          {p.category}
-                        </span>
-                        {isFeatured && (
-                          <span className="rounded-md px-2.5 py-1 text-[10px] text-mono uppercase tracking-wider bg-gradient-warm text-white">
-                            ★ Featured
-                          </span>
-                        )}
-                      </div>
-                      <span className="glass rounded-md px-2.5 py-1 text-[10px] text-mono">
-                        {p.year}
+    <SectionWrapper
+      id="projects"
+      eyebrow="Projects"
+      title="Things I've built and solved."
+      description="A selection of plant, academic, and personal automation projects, focused on what was actually engineered."
+      pattern="dot"
+      patternOpacity={30}
+    >
+      <div className="grid md:grid-cols-2 gap-6">
+        {projects.map((p, i) => {
+          const isFeatured = p.featured;
+          return (
+            <Reveal key={p.title} delay={(i % 2) * 100}>
+              <article
+                className={`group relative h-full bg-surface-elevated border border-border rounded-2xl overflow-hidden card-hover flex flex-col ${
+                  isFeatured ? "md:col-span-2" : ""
+                }`}
+              >
+                <div className={`relative overflow-hidden bg-secondary ${isFeatured ? "aspect-[2.4/1]" : "aspect-video"}`}>
+                  <ImageGallery
+                    images={p.images}
+                    title={p.title}
+                    className="w-full h-full"
+                    objectPositions={p.objectPositions}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent pointer-events-none" />
+                  <div className="absolute top-4 left-4 right-4 flex items-start justify-between">
+                    <div className="flex items-center gap-2">
+                      <span className="glass rounded-md px-2.5 py-1 text-[10px] text-mono uppercase tracking-wider text-accent">
+                        {p.category}
                       </span>
-                    </div>
-                    {/* Icon overlay */}
-                    <div className="absolute bottom-4 left-4 w-12 h-12 rounded-xl glass grid place-items-center group-hover:scale-110 transition-spring">
-                      <p.icon className="w-5 h-5 text-accent" />
-                    </div>
-                  </div>
-
-                  <div className="p-6 flex-1 flex flex-col">
-                    <div className="flex items-start justify-between gap-3 mb-3">
-                      <h3 className="font-display text-xl font-semibold leading-snug group-hover:text-accent transition-colors">
-                        {p.title}
-                      </h3>
-                      <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-accent group-hover:rotate-12 transition-all shrink-0 mt-1" />
-                    </div>
-
-                    <div className="mb-5 flex-1">
-                      <p className="text-sm text-foreground/90 leading-relaxed">{p.description}</p>
-                    </div>
-
-                    <div className="flex flex-wrap gap-1.5 pt-4 border-t border-border">
-                      {p.tools.map((t) => (
-                        <span
-                          key={t}
-                          className="px-2.5 py-1 text-[11px] text-mono bg-secondary/80 text-secondary-foreground rounded-md border border-border hover:border-accent/40 hover:text-accent transition-colors"
-                        >
-                          {t}
+                      {isFeatured && (
+                        <span className="rounded-md px-2.5 py-1 text-[10px] text-mono uppercase tracking-wider bg-gradient-warm text-white">
+                          ★ Featured
                         </span>
-                      ))}
+                      )}
                     </div>
+                    <span className="glass rounded-md px-2.5 py-1 text-[10px] text-mono">
+                      {p.year}
+                    </span>
                   </div>
-                </article>
-              </Reveal>
-            );
-          })}
-        </div>
+                  <div className="absolute bottom-4 left-4 w-12 h-12 rounded-xl glass grid place-items-center group-hover:scale-110 transition-spring">
+                    <p.icon className="w-5 h-5 text-accent" />
+                  </div>
+                </div>
+
+                <div className="p-6 flex-1 flex flex-col">
+                  <div className="flex items-start justify-between gap-3 mb-3">
+                    <h3 className="font-display text-xl font-semibold leading-snug group-hover:text-accent transition-colors">
+                      {p.title}
+                    </h3>
+                    <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-accent group-hover:rotate-12 transition-all shrink-0 mt-1" />
+                  </div>
+
+                  <div className="mb-5 flex-1">
+                    <p className="text-sm text-foreground/90 leading-relaxed">{p.description}</p>
+                  </div>
+
+                  <div className="pt-4 border-t border-border">
+                    <ToolTagList tools={p.tools} />
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+          );
+        })}
       </div>
-    </section>
+    </SectionWrapper>
   );
 };

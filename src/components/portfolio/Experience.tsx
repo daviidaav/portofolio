@@ -1,7 +1,8 @@
 import { Briefcase, Users, FlaskConical, ImageIcon } from "lucide-react";
-import { SectionHeading } from "./SectionHeading";
+import { SectionWrapper } from "./SectionWrapper";
 import { Reveal } from "./Reveal";
 import { ImageGallery } from "./ImageGallery";
+import { ToolTagList } from "./ToolTag";
 
 type Item = {
   type: string;
@@ -96,90 +97,78 @@ const items: Item[] = [
 
 export const Experience = () => {
   return (
-    <section id="experience" className="section-padding bg-surface relative overflow-hidden">
-      <div className="absolute inset-0 dot-pattern opacity-30" aria-hidden />
-      <div className="container-custom relative">
-        <Reveal>
-          <SectionHeading
-            eyebrow="Experience"
-            title="Where I've worked and grown."
-            description="Internships, lab work, and leadership roles that shaped how I approach engineering."
-          />
-        </Reveal>
-
-        <div className="grid md:grid-cols-2 gap-6">
-          {items.map((it, i) => (
-            <Reveal key={i} delay={(i % 2) * 100}>
-              <article className="group relative h-full bg-surface-elevated border border-border rounded-2xl overflow-hidden card-hover flex flex-col">
-                <div className="relative aspect-[16/9] bg-gradient-to-br from-secondary to-surface border-b border-border grid place-items-center overflow-hidden">
-                  <div className="absolute inset-0 grid-pattern opacity-30" aria-hidden />
-                  {it.images && it.images.length > 0 ? (
-                    <ImageGallery 
-                      images={it.images} 
-                      title={it.role}
-                      className="w-full h-full"
-                    />
-                  ) : (
-                    <div className="relative flex flex-col items-center gap-2 text-muted-foreground">
-                      <ImageIcon className="w-8 h-8 opacity-50" />
-                      <span className="text-mono text-[10px] uppercase tracking-widest opacity-60">
-                        Image Placeholder
-                      </span>
-                    </div>
-                  )}
-                  <div className="absolute top-4 left-4 flex items-center gap-2">
-                    <span className="text-[10px] text-mono px-2.5 py-1 bg-gradient-accent text-white rounded-md uppercase tracking-wider font-semibold">
-                      {it.type}
+    <SectionWrapper
+      id="experience"
+      eyebrow="Experience"
+      title="Where I've worked and grown."
+      description="Internships, lab work, and leadership roles that shaped how I approach engineering."
+      bg
+      pattern="dot"
+      patternOpacity={30}
+    >
+      <div className="grid md:grid-cols-2 gap-6">
+        {items.map((it, i) => (
+          <Reveal key={i} delay={(i % 2) * 100}>
+            <article className="group relative h-full bg-surface-elevated border border-border rounded-2xl overflow-hidden card-hover flex flex-col">
+              <div className="relative aspect-[16/9] bg-gradient-to-br from-secondary to-surface border-b border-border grid place-items-center overflow-hidden">
+                <div className="absolute inset-0 grid-pattern opacity-30" aria-hidden />
+                {it.images && it.images.length > 0 ? (
+                  <ImageGallery 
+                    images={it.images} 
+                    title={it.role}
+                    className="w-full h-full"
+                  />
+                ) : (
+                  <div className="relative flex flex-col items-center gap-2 text-muted-foreground">
+                    <ImageIcon className="w-8 h-8 opacity-50" />
+                    <span className="text-mono text-[10px] uppercase tracking-widest opacity-60">
+                      Image Placeholder
                     </span>
                   </div>
-                  <div className="absolute top-4 right-4">
-                    <span className="glass text-[10px] text-mono px-2.5 py-1 rounded-md text-muted-foreground">
-                      {it.period}
-                    </span>
+                )}
+                <div className="absolute top-4 left-4 flex items-center gap-2">
+                  <span className="text-[10px] text-mono px-2.5 py-1 bg-gradient-accent text-white rounded-md uppercase tracking-wider font-semibold">
+                    {it.type}
+                  </span>
+                </div>
+                <div className="absolute top-4 right-4">
+                  <span className="glass text-[10px] text-mono px-2.5 py-1 rounded-md text-muted-foreground">
+                    {it.period}
+                  </span>
+                </div>
+                <div className="absolute bottom-4 left-4 w-11 h-11 rounded-xl glass grid place-items-center group-hover:scale-110 transition-spring">
+                  <it.icon className="w-5 h-5 text-accent" />
+                </div>
+              </div>
+
+              <div className="p-6 flex-1 flex flex-col">
+                <h3 className="font-display text-lg font-semibold leading-snug group-hover:text-accent transition-colors">
+                  {it.role}
+                </h3>
+                <div className="text-sm text-accent text-mono mt-1 mb-4">{it.org}</div>
+
+                <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                  {it.description}
+                </p>
+
+                <div className="mb-4">
+                  <div className="text-[10px] text-mono text-muted-foreground uppercase tracking-widest mb-2">
+                    Tools and Technologies
                   </div>
-                  <div className="absolute bottom-4 left-4 w-11 h-11 rounded-xl glass grid place-items-center group-hover:scale-110 transition-spring">
-                    <it.icon className="w-5 h-5 text-accent" />
-                  </div>
+                  <ToolTagList tools={it.tools} />
                 </div>
 
-                <div className="p-6 flex-1 flex flex-col">
-                  <h3 className="font-display text-lg font-semibold leading-snug group-hover:text-accent transition-colors">
-                    {it.role}
-                  </h3>
-                  <div className="text-sm text-accent text-mono mt-1 mb-4">{it.org}</div>
-
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-                    {it.description}
-                  </p>
-
-                  <div className="mb-4">
-                    <div className="text-[10px] text-mono text-muted-foreground uppercase tracking-widest mb-2">
-                      Tools and Technologies
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {it.tools.map((t) => (
-                        <span
-                          key={t}
-                          className="px-2.5 py-1 text-[11px] text-mono bg-secondary/80 text-secondary-foreground rounded-md border border-border hover:border-accent/40 hover:text-accent transition-colors"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
+                <div className="mt-auto pt-4 border-t border-border">
+                  <div className="text-[10px] text-mono text-accent uppercase tracking-widest mb-1">
+                    Impact and What I Learned
                   </div>
-
-                  <div className="mt-auto pt-4 border-t border-border">
-                    <div className="text-[10px] text-mono text-accent uppercase tracking-widest mb-1">
-                      Impact and What I Learned
-                    </div>
-                    <p className="text-sm text-foreground/90 leading-relaxed">{it.impact}</p>
-                  </div>
+                  <p className="text-sm text-foreground/90 leading-relaxed">{it.impact}</p>
                 </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+              </div>
+            </article>
+          </Reveal>
+        ))}
       </div>
-    </section>
+    </SectionWrapper>
   );
 };
