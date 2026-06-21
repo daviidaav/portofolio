@@ -40,17 +40,31 @@ export const Contact = () => {
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const f = e.currentTarget;
+    const fd = new FormData(f);
+    const name = fd.get("name")?.toString().trim() ?? "";
+    const email = fd.get("email")?.toString().trim() ?? "";
+    const message = fd.get("message")?.toString().trim() ?? "";
+
+    if (!name || !email || !message) {
+      toast.error("Please fill in all required fields.");
+      return;
+    }
+
     setSending(true);
     setTimeout(() => {
       setSending(false);
-      toast.success("Message ready! Opening your email client…");
-      const f = e.currentTarget;
-      const fd = new FormData(f);
-      const subject = encodeURIComponent(`Portfolio Contact from ${fd.get("name")}`);
-      const body = encodeURIComponent(
-        `From: ${fd.get("name")} <${fd.get("email")}>\n\n${fd.get("message")}`
-      );
-      window.location.href = `mailto:dava84984@gmail.com?subject=${subject}&body=${body}`;
+      const subject = encodeURIComponent(`Portfolio Contact from ${name}`);
+      const body = encodeURIComponent(`From: ${name} <${email}>\n\n${message}`);
+      const mailtoUrl = `mailto:dava84984@gmail.com?subject=${subject}&body=${body}`;
+
+      try {
+        window.location.href = mailtoUrl;
+        toast.success("Message ready! Opening your email client…");
+      } catch (err) {
+        console.error("Failed to open email client:", err);
+        toast.error("Could not open your email client. Please try emailing directly.");
+      }
       f.reset();
     }, 600);
   };
