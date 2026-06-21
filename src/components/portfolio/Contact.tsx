@@ -8,32 +8,37 @@ import { toast } from "sonner";
 import { SectionHeading } from "./SectionHeading";
 import { Reveal } from "./Reveal";
 
+const CONTACT_EMAIL = import.meta.env.VITE_CONTACT_EMAIL ?? "";
+const CONTACT_LINKEDIN = import.meta.env.VITE_CONTACT_LINKEDIN ?? "";
+const CONTACT_WHATSAPP = import.meta.env.VITE_CONTACT_WHATSAPP ?? "";
+const CONTACT_LOCATION = import.meta.env.VITE_CONTACT_LOCATION ?? "";
+
 const contacts = [
   {
     icon: Mail,
     label: "Email",
-    value: "dava84984@gmail.com",
-    href: "mailto:dava84984@gmail.com",
+    value: CONTACT_EMAIL,
+    href: CONTACT_EMAIL ? `mailto:${CONTACT_EMAIL}` : null,
   },
   {
     icon: Linkedin,
     label: "LinkedIn",
-    value: "linkedin.com/in/davarizkypratama",
-    href: "https://www.linkedin.com/in/davarizkypratama",
+    value: CONTACT_LINKEDIN,
+    href: CONTACT_LINKEDIN ? `https://www.linkedin.com/in/${CONTACT_LINKEDIN}` : null,
   },
   {
     icon: MessageCircle,
     label: "WhatsApp",
-    value: "+62 895-4229-57680",
-    href: "https://wa.me/62895422957680",
+    value: CONTACT_WHATSAPP,
+    href: CONTACT_WHATSAPP ? `https://wa.me/${CONTACT_WHATSAPP.replace(/\D/g, "")}` : null,
   },
   {
     icon: MapPin,
     label: "Location",
-    value: "Banyumas, Central Java, Indonesia",
+    value: CONTACT_LOCATION,
     href: null,
   },
-];
+].filter((c) => c.value);
 
 export const Contact = () => {
   const [sending, setSending] = useState(false);
@@ -50,7 +55,7 @@ export const Contact = () => {
       const body = encodeURIComponent(
         `From: ${fd.get("name")} <${fd.get("email")}>\n\n${fd.get("message")}`
       );
-      window.location.href = `mailto:dava84984@gmail.com?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
       f.reset();
     }, 600);
   };
