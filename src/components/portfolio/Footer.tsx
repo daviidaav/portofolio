@@ -1,6 +1,8 @@
+import { BackgroundPattern } from "./BackgroundPattern";
+
 export const Footer = () => (
   <footer className="border-t border-border py-10 bg-surface relative overflow-hidden">
-    <div className="absolute inset-0 grid-pattern opacity-20" aria-hidden />
+    <BackgroundPattern variant="grid" opacity={20} />
     <div className="container-custom relative flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
       <div className="text-mono text-xs">
         © {new Date().getFullYear()} Dava Rizky Pratama
