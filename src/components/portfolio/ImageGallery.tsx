@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, ImageOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface ImageGalleryProps {
@@ -8,6 +8,39 @@ interface ImageGalleryProps {
   className?: string;
   objectPositions?: string[];
 }
+
+const ImageWithFallback = ({
+  src,
+  alt,
+  className,
+  style,
+  loading,
+}: React.ImgHTMLAttributes<HTMLImageElement>) => {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-secondary text-muted-foreground">
+        <ImageOff className="w-8 h-8 opacity-50" />
+        <span className="text-xs">Failed to load image</span>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      className={className}
+      style={style}
+      loading={loading}
+      onError={() => {
+        console.error(`Failed to load image: ${src}`);
+        setFailed(true);
+      }}
+    />
+  );
+};
 
 export const ImageGallery = ({ images, title, className = "", objectPositions }: ImageGalleryProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -19,7 +52,7 @@ export const ImageGallery = ({ images, title, className = "", objectPositions }:
   if (images.length === 1) {
     return (
       <div className={`relative overflow-hidden rounded-lg bg-secondary ${className}`}>
-        <img
+        <ImageWithFallback
           src={images[0]}
           alt={title}
           className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
@@ -42,7 +75,7 @@ export const ImageGallery = ({ images, title, className = "", objectPositions }:
 
   return (
     <div className={`relative overflow-hidden rounded-lg bg-secondary group ${className}`}>
-      <img
+      <ImageWithFallback
         src={images[currentIndex]}
         alt={`${title} - Image ${currentIndex + 1}`}
         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"

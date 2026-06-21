@@ -1,7 +1,10 @@
-import { ArrowRight, Download, Mail } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, Download, Mail, ImageOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export const Hero = () => {
+  const [heroImageFailed, setHeroImageFailed] = useState(false);
+
   return (
     <section
       id="home"
@@ -70,12 +73,23 @@ export const Hero = () => {
             <div className="absolute -inset-2 rounded-3xl bg-gradient-to-br from-accent/40 via-transparent to-[hsl(var(--accent-warm)/0.4)]" aria-hidden />
 
             <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-border shadow-elevated bg-surface">
-              <img
-                src="/home.JPG"
-                alt="Home section illustration"
-                className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                loading="eager"
-              />
+              {heroImageFailed ? (
+                <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-secondary text-muted-foreground">
+                  <ImageOff className="w-10 h-10 opacity-50" />
+                  <span className="text-xs">Failed to load image</span>
+                </div>
+              ) : (
+                <img
+                  src="/home.JPG"
+                  alt="Home section illustration"
+                  className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                  loading="eager"
+                  onError={() => {
+                    console.error("Failed to load hero image: /home.JPG");
+                    setHeroImageFailed(true);
+                  }}
+                />
+              )}
             </div>
           </div>
         </div>
